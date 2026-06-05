@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Canvas — Online art classes for children aged 6–18, taught by skilled Indian educators. Enrol your child this summer or join our teacher network.">
+<meta property="og:title" content="Canvas | Empowering Creativity, Supporting Educators">
+<meta property="og:description" content="Live online art classes for students. Fair income for teachers. India's creative summer school.">
+<meta property="og:type" content="website">
+<title>Canvas | Empowering Creativity, Supporting Educators</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#2a5446;--green-lt:#3a7260;--green-dk:#1a3830;
+  --cream:#f7f3ee;--warm:#e8e0d5;--gold:#c9a96e;
+  --ink:#1c1c1c;--muted:#6b6b6b;--white:#ffffff;
+  --red:#c0392b;--success:#27ae60;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;overflow-x:hidden;}
+
+/* ── SKIP LINK ── */
+.skip-link{position:absolute;top:-40px;left:0;background:var(--green);color:#fff;padding:8px 16px;z-index:9999;border-radius:0 0 8px 0;transition:top .2s;}
+.skip-link:focus{top:0;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:200;padding:16px 7%;display:flex;justify-content:space-between;align-items:center;background:rgba(247,243,238,0.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(42,84,70,0.1);transition:box-shadow .3s;}
+nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,0.08);}
+.logo{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:700;color:var(--green);letter-spacing:-.5px;text-decoration:none;}
+.logo span{color:var(--gold);}
+.nav-links{list-style:none;display:flex;gap:28px;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:500;letter-spacing:.03em;transition:color .2s;}
+.nav-links a:hover{color:var(--green);}
+.nav-cta{background:var(--green)!important;color:#fff!important;padding:9px 22px;border-radius:30px;font-size:.85rem!important;transition:background .2s,transform .2s!important;}
+.nav-cta:hover{background:var(--green-lt)!important;transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;border:none;background:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--green);border-radius:2px;transition:transform .3s,opacity .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:var(--cream);z-index:190;flex-direction:column;align-items:center;justify-content:center;gap:36px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--green);text-decoration:none;font-weight:700;transition:color .2s;}
+.mobile-menu a:hover{color:var(--gold);}
+.mobile-close{position:absolute;top:22px;right:7%;font-size:2rem;background:none;border:none;color:var(--green);cursor:pointer;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:120px 7% 80px;gap:60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(201,169,110,.12) 0,transparent 65%),radial-gradient(ellipse at 20% 80%,rgba(42,84,70,.08) 0,transparent 55%);pointer-events:none;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+.hero-eyebrow::before{content:'';display:block;width:26px;height:1px;background:var(--gold);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5vw,4rem);line-height:1.15;color:var(--green);margin-bottom:20px;}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{font-size:1.02rem;color:var(--muted);max-width:480px;margin-bottom:36px;line-height:1.85;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+.btn-primary{display:inline-block;padding:14px 30px;background:var(--green);color:#fff;text-decoration:none;border-radius:30px;font-weight:500;font-size:.95rem;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(42,84,70,.25);border:none;cursor:pointer;font-family:inherit;}
+.btn-primary:hover{background:var(--green-lt);transform:translateY(-2px);box-shadow:0 8px 28px rgba(42,84,70,.3);}
+.btn-ghost{display:inline-block;padding:14px 30px;border:1.5px solid var(--green);color:var(--green);text-decoration:none;border-radius:30px;font-weight:500;font-size:.95rem;transition:background .2s,transform .2s;background:none;cursor:pointer;font-family:inherit;}
+.btn-ghost:hover{background:rgba(42,84,70,.06);transform:translateY(-2px);}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;}
+.hero-frame{width:100%;max-width:460px;aspect-ratio:4/5;border-radius:24px;overflow:hidden;position:relative;}
+.hero-frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);}
+.hero-badge{position:absolute;bottom:28px;left:-24px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 8px 32px rgba(0,0,0,.12);display:flex;align-items:center;gap:10px;animation:float 4s ease-in-out infinite;}
+.hero-badge2{position:absolute;top:32px;right:-18px;background:var(--green);color:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 8px 24px rgba(42,84,70,.35);animation:float 4s ease-in-out infinite 2s;text-align:center;}
+.hero-badge2 strong{display:block;font-size:1.2rem;font-weight:700;}
+.hero-badge2 span{font-size:.75rem;opacity:.85;}
+.badge-icon{font-size:1.7rem;}
+.badge-text strong{display:block;font-size:1.05rem;color:var(--green);font-weight:700;}
+.badge-text span{font-size:.76rem;color:var(--muted);}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--green);color:#fff;padding:18px 7%;display:flex;justify-content:center;align-items:center;gap:48px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:9px;font-size:.88rem;}
+.trust-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+
+/* ── SECTIONS ── */
+section{padding:90px 7%;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--gold);}
+.eyebrow.center{justify-content:center;}
+.eyebrow.center::before{display:none;}
+.section-h{font-family:'Playfair Display',serif;font-size:clamp(1.85rem,3.5vw,2.55rem);color:var(--green);margin-bottom:12px;line-height:1.2;}
+.section-sub{color:var(--muted);font-size:.98rem;max-width:560px;}
+.section-header{margin-bottom:50px;}
+.section-header.center{text-align:center;}
+.section-header.center .section-sub{margin:0 auto;}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img{width:100%;border-radius:20px;overflow:hidden;aspect-ratio:1;}
+.about-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);}
+.about-accent{position:absolute;top:-20px;right:-20px;width:130px;height:130px;border-radius:50%;background:var(--gold);opacity:.14;}
+.about-text p{color:var(--muted);margin-bottom:16px;font-size:.98rem;line-height:1.85;}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;}
+.value-item{padding:15px;background:#fff;border-radius:12px;border-left:3px solid var(--gold);}
+.value-item strong{display:block;font-size:.88rem;color:var(--green);margin-bottom:3px;}
+.value-item span{font-size:.8rem;color:var(--muted);}
+
+/* ── ECOSYSTEM ── */
+.eco-section{background:#fff;}
+.eco-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.eco-card{padding:30px;border-radius:18px;border:1.5px solid transparent;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.eco-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.09);}
+.eco-card.students{background:#f0f7f4;border-color:rgba(42,84,70,.2);}
+.eco-card.teachers{background:#fdf6ec;border-color:rgba(201,169,110,.3);}
+.eco-card.parents{background:#f3f0f8;border-color:rgba(130,100,180,.2);}
+.eco-card.platform{background:#ecf3f7;border-color:rgba(60,120,160,.2);}
+.eco-card-icon{font-size:1.9rem;margin-bottom:13px;}
+.eco-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--green);margin-bottom:9px;}
+.eco-card p{font-size:.88rem;color:var(--muted);line-height:1.75;}
+.eco-card ul{list-style:none;margin-top:11px;}
+.eco-card ul li{font-size:.83rem;color:var(--muted);padding:3px 0;display:flex;align-items:flex-start;gap:7px;line-height:1.55;}
+.eco-card ul li::before{content:'✦';color:var(--gold);font-size:.58rem;margin-top:5px;flex-shrink:0;}
+
+/* ── PROGRAMS ── */
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.prog-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;}
+.prog-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.11);}
+.prog-header{padding:26px 26px 18px;border-bottom:1px solid var(--warm);}
+.prog-level{display:inline-block;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:13px;}
+.prog-card.l1 .prog-level{background:#e8f4ef;color:#2a6645;}
+.prog-card.l2 .prog-level{background:#fdf2e2;color:#8a6020;}
+.prog-card.l3 .prog-level{background:#ece8f8;color:#4a3580;}
+.prog-header h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--green);margin-bottom:3px;}
+.prog-age{font-size:.8rem;color:var(--muted);}
+.prog-body{padding:20px 26px;flex:1;}
+.prog-body p{font-size:.86rem;color:var(--muted);line-height:1.8;margin-bottom:14px;}
+.prog-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.prog-tag{font-size:.73rem;padding:4px 10px;border-radius:20px;background:var(--cream);color:var(--green);border:1px solid var(--warm);}
+.prog-footer{padding:16px 26px;border-top:1px solid var(--warm);display:flex;align-items:center;justify-content:space-between;}
+.prog-price{font-size:.83rem;color:var(--muted);}
+.prog-price strong{color:var(--green);font-size:.98rem;}
+
+/* ── REVENUE ── */
+.rev-section{background:var(--green);color:#fff;}
+.rev-section .section-h{color:#fff;}
+.rev-section .section-sub{color:rgba(255,255,255,.7);}
+.rev-section .eyebrow{color:var(--gold);}
+.rev-section .eyebrow::before{background:var(--gold);}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.rev-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px;transition:background .2s,transform .2s;}
+.rev-card:hover{background:rgba(255,255,255,.14);transform:translateY(-4px);}
+.rev-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:11px;}
+.rev-icon{font-size:1.55rem;}
+.rev-badge{font-size:.68rem;padding:3px 10px;border-radius:20px;background:rgba(201,169,110,.22);color:var(--gold);border:1px solid rgba(201,169,110,.35);}
+.rev-card h3{font-size:.98rem;font-weight:500;color:#fff;margin-bottom:7px;}
+.rev-card p{font-size:.82rem;color:rgba(255,255,255,.62);line-height:1.7;margin-bottom:11px;}
+.rev-price{font-size:.8rem;color:var(--gold);font-weight:500;}
+
+/* ── STATS ── */
+.stats-band{background:var(--warm);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.stat-item{background:#fff;padding:34px 22px;text-align:center;transition:background .2s;}
+.stat-item:first-child{border-radius:16px 0 0 16px;}
+.stat-item:last-child{border-radius:0 16px 16px 0;}
+.stat-item:hover{background:var(--cream);}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--green);line-height:1;margin-bottom:7px;display:block;}
+.stat-label{font-size:.83rem;color:var(--muted);}
+
+/* ── TEACHER SECTION ── */
+.teacher-split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.teacher-img{border-radius:20px;overflow:hidden;aspect-ratio:5/4;}
+.teacher-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.88);}
+.teacher-text p{color:var(--muted);margin-bottom:15px;font-size:.98rem;line-height:1.85;}
+.teacher-perks{list-style:none;margin:22px 0 30px;}
+.teacher-perks li{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-bottom:1px solid var(--warm);font-size:.88rem;color:var(--muted);}
+.teacher-perks li:last-child{border-bottom:none;}
+.perk-icon{color:var(--gold);flex-shrink:0;margin-top:2px;}
+
+/* ── ROADMAP ── */
+.roadmap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.road-card{background:#fff;border-radius:16px;padding:26px;}
+.road-phase{display:inline-block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:4px 12px;border-radius:20px;margin-bottom:14px;}
+.road-card.r1 .road-phase{background:#fee4d4;color:#8a3a10;}
+.road-card.r2 .road-phase{background:#fdf2e2;color:#8a6020;}
+.road-card.r3 .road-phase{background:#e8f4ef;color:#1e5c38;}
+.road-card h3{font-family:'Playfair Display',serif;font-size:1.08rem;color:var(--green);margin-bottom:13px;}
+.road-card ul{list-style:none;}
+.road-card ul li{font-size:.83rem;color:var(--muted);padding:5px 0;display:flex;align-items:flex-start;gap:7px;line-height:1.55;}
+.road-card ul li::before{content:'→';color:var(--gold);flex-shrink:0;font-size:.78rem;margin-top:2px;}
+
+/* ── FUTURE GOALS ── */
+.goals-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:760px;margin:0 auto;}
+.goal-item{background:#fff;padding:20px 22px;border-radius:14px;border-left:4px solid var(--green);display:flex;align-items:flex-start;gap:11px;}
+.goal-item span{font-size:.88rem;color:var(--muted);}
+
+/* ── TEAM ── */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.team-card{background:#fff;border-radius:18px;padding:30px 26px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.05);transition:transform .2s;}
+.team-card:hover{transform:translateY(-4px);}
+.team-avatar{width:68px;height:68px;border-radius:50%;background:var(--green);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.55rem;color:#fff;}
+.team-card h3{font-family:'Playfair Display',serif;font-size:1.08rem;color:var(--green);margin-bottom:3px;}
+.team-role{font-size:.77rem;color:var(--gold);font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-bottom:11px;}
+.team-card p{font-size:.83rem;color:var(--muted);line-height:1.7;}
+
+/* ── CONTACT / FORM ── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start;}
+.contact-info h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--green);margin-bottom:14px;line-height:1.2;}
+.contact-info p{color:var(--muted);font-size:.95rem;line-height:1.85;margin-bottom:24px;}
+.contact-details{list-style:none;}
+.contact-details li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--warm);font-size:.88rem;color:var(--muted);}
+.contact-details li:last-child{border-bottom:none;}
+.cd-label{font-weight:500;color:var(--green);min-width:70px;flex-shrink:0;}
+.contact-form-card{background:#fff;border-radius:22px;padding:40px;box-shadow:0 8px 48px rgba(42,84,70,.1);}
+.contact-form-card h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green);margin-bottom:6px;}
+.contact-form-card .form-sub{font-size:.85rem;color:var(--muted);margin-bottom:26px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:.8rem;font-weight:500;color:var(--ink);margin-bottom:6px;letter-spacing:.03em;}
+.form-group input,
+.form-group select,
+.form-group textarea{width:100%;padding:11px 14px;border:1.5px solid var(--warm);border-radius:10px;font-family:inherit;font-size:.9rem;color:var(--ink);background:var(--cream);transition:border-color .2s,box-shadow .2s;outline:none;resize:none;}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(42,84,70,.1);}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b6b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
+.form-submit{width:100%;padding:14px;background:var(--green);color:#fff;border:none;border-radius:30px;font-family:inherit;font-size:.95rem;font-weight:500;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s;margin-top:4px;}
+.form-submit:hover{background:var(--green-lt);transform:translateY(-2px);box-shadow:0 8px 24px rgba(42,84,70,.3);}
+.form-note{font-size:.75rem;color:var(--muted);text-align:center;margin-top:10px;}
+.form-success{display:none;text-align:center;padding:32px 20px;}
+.form-success .success-icon{font-size:3rem;margin-bottom:16px;}
+.form-success h4{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green);margin-bottom:8px;}
+.form-success p{font-size:.9rem;color:var(--muted);}
+.field-error{font-size:.75rem;color:var(--red);margin-top:4px;display:none;}
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea{border-color:var(--red);}
+.form-group.has-error .field-error{display:block;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(255,255,255,.72);}
+.footer-inner{padding:52px 7% 36px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:0;}
+.footer-brand a{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:#fff;text-decoration:none;display:block;margin-bottom:11px;}
+.footer-brand a span{color:var(--gold);}
+.footer-brand p{font-size:.83rem;line-height:1.8;max-width:270px;}
+.footer-col h4{color:#fff;font-size:.8rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{padding:3px 0;}
+.footer-col a{color:rgba(255,255,255,.55);text-decoration:none;font-size:.83rem;transition:color .2s;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-bottom p{font-size:.78rem;}
+.footer-tagline{color:var(--gold);font-size:.78rem;font-style:italic;}
+
+/* ── FADE ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:100px;}
+  .hero-visual{display:none;}
+  .hero-actions{justify-content:center;}
+  .hero-sub{margin:0 auto 36px;}
+  .about-grid,.teacher-split{grid-template-columns:1fr;}
+  .about-img-wrap{display:none;}
+  .eco-grid,.programs-grid,.rev-grid,.roadmap-grid,.team-grid{grid-template-columns:1fr 1fr;}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:2px;}
+  .stat-item:first-child{border-radius:16px 0 0 0;}
+  .stat-item:last-child{border-radius:0 0 16px 16px;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr;gap:28px;}
+  .trust-bar{gap:20px;}
+}
+@media(max-width:620px){
+  .eco-grid,.programs-grid,.rev-grid,.roadmap-grid,.team-grid{grid-template-columns:1fr;}
+  .about-values,.goals-grid,.form-row{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .contact-form-card{padding:28px 20px;}
+  section{padding:70px 6%;}
+  nav{padding:14px 6%;}
+  .footer-inner{padding:40px 6% 28px;}
+  .footer-bottom{padding:18px 6%;}
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation menu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#programs" onclick="closeMobile()">Programs</a>
+  <a href="#ecosystem" onclick="closeMobile()">Model</a>
+  <a href="#impact" onclick="closeMobile()">Impact</a>
+  <a href="#team" onclick="closeMobile()">Team</a>
+  <a href="#contact" onclick="closeMobile()" style="color:var(--gold)">Enrol / Join →</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="#" class="logo" aria-label="Canvas home">Canvas<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#ecosystem">Model</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact" class="nav-cta">Enrol / Join</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-text fade-up">
+    <div class="hero-eyebrow">India's creative summer school</div>
+    <h1 id="hero-heading">Where art <em>grows</em><br>and teachers <em>thrive</em></h1>
+    <p class="hero-sub">Live online art classes for children aged 6–18, taught by skilled Indian educators who deserve fair income — every summer, every student counts.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Enrol Your Child</a>
+      <a href="#contact" class="btn-ghost">Teach with Us</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-up" style="transition-delay:.15s">
+    <div class="hero-frame">
+      <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Child painting in an art class" loading="eager">
+      <div class="hero-badge">
+        <div class="badge-icon">🎨</div>
+        <div class="badge-text"><strong>100+</strong><span>Students this summer</span></div>
+      </div>
+      <div class="hero-badge2">
+        <strong>20+</strong>
+        <span>Teachers supported</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar" role="list" aria-label="Key features">
+  <div class="trust-item" role="listitem"><span class="trust-dot" aria-hidden="true"></span>Live online via Skype & Zoom</div>
+  <div class="trust-item" role="listitem"><span class="trust-dot" aria-hidden="true"></span>Certified art educators</div>
+  <div class="trust-item" role="listitem"><span class="trust-dot" aria-hidden="true"></span>Ages 6 to 18</div>
+  <div class="trust-item" role="listitem"><span class="trust-dot" aria-hidden="true"></span>Affordable & flexible batches</div>
+  <div class="trust-item" role="listitem"><span class="trust-dot" aria-hidden="true"></span>Fair teacher pay</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="about-heading">
+  <div class="about-grid">
+    <div class="about-img-wrap fade-up">
+      <div class="about-accent" aria-hidden="true"></div>
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1596496181848-3091d4878b24?auto=format&fit=crop&w=700&q=80" alt="Children in an online art class" loading="lazy">
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <div class="eyebrow">Our mission</div>
+      <h2 class="section-h" id="about-heading">Two problems.<br>One beautiful solution.</h2>
+      <p>Every summer, millions of Indian children have months of unstructured time and parents seeking enriching, screen-positive activities. At the same time, thousands of qualified art teachers earn far below their potential — especially during school holidays.</p>
+      <p>Canvas bridges the gap. We connect students to skilled educators through live online classes, creating value on both sides: children gain creativity and confidence, teachers gain fair and flexible income.</p>
+      <div class="about-values">
+        <div class="value-item"><strong>Creative confidence</strong><span>Every child leaves with real skills and a growing portfolio.</span></div>
+        <div class="value-item"><strong>Teacher dignity</strong><span>Fair pay and flexible hours for every session taught.</span></div>
+        <div class="value-item"><strong>Accessibility</strong><span>Affordable group rates and scholarship seats available.</span></div>
+        <div class="value-item"><strong>Quality first</strong><span>Vetted educators, structured curricula, weekly feedback.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem" class="eco-section" aria-labelledby="eco-heading">
+  <div class="section-header center fade-up">
+    <div class="eyebrow center">How it works</div>
+    <h2 class="section-h" id="eco-heading">A model that works for everyone</h2>
+    <p class="section-sub">Canvas is a platform connecting four stakeholders in a self-reinforcing ecosystem.</p>
+  </div>
+  <div class="eco-grid fade-up">
+    <div class="eco-card students">
+      <div class="eco-card-icon" aria-hidden="true">🎒</div>
+      <h3>Students</h3>
+      <p>Children aged 6–18 who gain real artistic skills, build a portfolio, earn certificates, and discover a creative outlet during summer.</p>
+      <ul>
+        <li>Structured, age-appropriate curriculum</li>
+        <li>Small groups for personalised attention</li>
+        <li>Digital certificate on completion</li>
+        <li>Progress through 3 certificate levels</li>
+      </ul>
+    </div>
+    <div class="eco-card teachers">
+      <div class="eco-card-icon" aria-hidden="true">🖌️</div>
+      <h3>Art teachers</h3>
+      <p>Talented educators who teach from home, earn fairly, and reach students across India — without limits of a local classroom.</p>
+      <ul>
+        <li>50–60% revenue share per session</li>
+        <li>Flexible schedule — you set your hours</li>
+        <li>Training and curriculum support provided</li>
+        <li>Grow your own student base over time</li>
+      </ul>
+    </div>
+    <div class="eco-card parents">
+      <div class="eco-card-icon" aria-hidden="true">👨‍👩‍👧</div>
+      <h3>Parents</h3>
+      <p>Families across India who want productive, enriching summer activities at honest prices — from the comfort of home.</p>
+      <ul>
+        <li>Safe, moderated online environment</li>
+        <li>Weekly progress updates</li>
+        <li>Affordable group rates from ₹800/month</li>
+        <li>Scholarship seats available for eligible families</li>
+      </ul>
+    </div>
+    <div class="eco-card platform">
+      <div class="eco-card-icon" aria-hidden="true">⚙️</div>
+      <h3>Canvas platform</h3>
+      <p>The operational layer — matching students to teachers, handling payments, and ensuring quality across every batch.</p>
+      <ul>
+        <li>Enrolment and scheduling management</li>
+        <li>Teacher vetting and onboarding</li>
+        <li>Payment collection and teacher payouts</li>
+        <li>Parent communication and feedback loop</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" style="background:var(--cream);" aria-labelledby="prog-heading">
+  <div class="section-header center fade-up">
+    <div class="eyebrow center">Curriculum</div>
+    <h2 class="section-h" id="prog-heading">Three levels of creative growth</h2>
+    <p class="section-sub">Age-appropriate programmes that build progressively — from first brushstrokes to portfolio-ready work.</p>
+  </div>
+  <div class="programs-grid fade-up">
+    <div class="prog-card l1">
+      <div class="prog-header">
+        <span class="prog-level">Level 1</span>
+        <h3>Art Explorers</h3>
+        <div class="prog-age">Ages 6–9 · Beginner</div>
+      </div>
+      <div class="prog-body">
+        <p>Build fundamental creativity through joyful, hands-on exploration of colour, shape, and imagination.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">Sketching</span>
+          <span class="prog-tag">Colouring</span>
+          <span class="prog-tag">Patterns</span>
+          <span class="prog-tag">Nature drawing</span>
+          <span class="prog-tag">Finger painting</span>
+        </div>
+      </div>
+      <div class="prog-footer">
+        <div class="prog-price">From <strong>₹800</strong>/month</div>
+        <a href="#contact" class="btn-ghost" style="padding:8px 18px;font-size:.82rem;">Enrol</a>
+      </div>
+    </div>
+    <div class="prog-card l2">
+      <div class="prog-header">
+        <span class="prog-level">Level 2</span>
+        <h3>Creative Artists</h3>
+        <div class="prog-age">Ages 10–13 · Intermediate</div>
+      </div>
+      <div class="prog-body">
+        <p>Develop technique and personal style through structured projects in watercolour, perspective, and composition.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">Watercolour</span>
+          <span class="prog-tag">Perspective drawing</span>
+          <span class="prog-tag">Still life</span>
+          <span class="prog-tag">Mandala art</span>
+          <span class="prog-tag">Mixed media</span>
+        </div>
+      </div>
+      <div class="prog-footer">
+        <div class="prog-price">From <strong>₹1,000</strong>/month</div>
+        <a href="#contact" class="btn-ghost" style="padding:8px 18px;font-size:.82rem;">Enrol</a>
+      </div>
+    </div>
+    <div class="prog-card l3">
+      <div class="prog-header">
+        <span class="prog-level">Level 3</span>
+        <h3>Young Professionals</h3>
+        <div class="prog-age">Ages 14–18 · Advanced</div>
+      </div>
+      <div class="prog-body">
+        <p>Build a portfolio and develop professional skills — ideal for students aspiring to NID, NIFT, or art college.</p>
+        <div class="prog-tags">
+          <span class="prog-tag">Portrait drawing</span>
+          <span class="prog-tag">Acrylic painting</span>
+          <span class="prog-tag">Digital basics</span>
+          <span class="prog-tag">Portfolio building</span>
+          <span class="prog-tag">Exam prep</span>
+        </div>
+      </div>
+      <div class="prog-footer">
+        <div class="prog-price">From <strong>₹1,200</strong>/month</div>
+        <a href="#contact" class="btn-ghost" style="padding:8px 18px;font-size:.82rem;">Enrol</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVENUE / MODEL -->
+<section class="rev-section" aria-labelledby="rev-heading">
+  <div class="section-header fade-up">
+    <div class="eyebrow">Business model</div>
+    <h2 class="section-h" id="rev-heading">Five ways Canvas creates value</h2>
+    <p class="section-sub">A diversified model that funds teacher salaries and scholarship seats.</p>
+  </div>
+  <div class="rev-grid fade-up">
+    <div class="rev-card">
+      <div class="rev-card-top"><span class="rev-icon" aria-hidden="true">👥</span><span class="rev-badge">Core</span></div>
+      <h3>Group batches</h3>
+      <p>5–8 students per live batch, 3× per week. High volume at affordable rates — the revenue backbone.</p>
+      <div class="rev-price">₹800–1,200 / student / month</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-card-top"><span class="rev-icon" aria-hidden="true">👤</span><span class="rev-badge">Premium</span></div>
+      <h3>1-on-1 classes</h3>
+      <p>Private sessions for focused growth or NID/NIFT prep. Higher fee, higher teacher payout.</p>
+      <div class="rev-price">₹2,500–4,000 / student / month</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-card-top"><span class="rev-icon" aria-hidden="true">🏫</span><span class="rev-badge">B2B</span></div>
+      <h3>School partnerships</h3>
+      <p>Bulk deals with private schools to run Canvas summer programmes for their enrolled students.</p>
+      <div class="rev-price">Custom school pricing</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-card-top"><span class="rev-icon" aria-hidden="true">🎓</span><span class="rev-badge">Retention</span></div>
+      <h3>Certificate programme</h3>
+      <p>3-level structured curriculum. Printed and digital certificates keep students enrolled year-round.</p>
+      <div class="rev-price">Bundled into programme fees</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-card-top"><span class="rev-icon" aria-hidden="true">📹</span><span class="rev-badge">Scale</span></div>
+      <h3>Recorded course library</h3>
+      <p>Teachers record best lessons. Sold as self-paced bundles — passive income beyond summer season.</p>
+      <div class="rev-price">₹199–499 per course bundle</div>
+    </div>
+    <div class="rev-card" style="border-color:rgba(201,169,110,.4);background:rgba(201,169,110,.12);">
+      <div class="rev-card-top"><span class="rev-icon" aria-hidden="true">❤️</span><span class="rev-badge">Impact</span></div>
+      <h3>Scholarship fund</h3>
+      <p>A share of premium revenue funds subsidised seats for underprivileged children via NGO partners.</p>
+      <div class="rev-price" style="color:rgba(255,255,255,.7)">Cross-subsidised from paying batches</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact" class="stats-band" aria-labelledby="impact-heading">
+  <div class="section-header center fade-up">
+    <div class="eyebrow center">Social impact</div>
+    <h2 class="section-h" id="impact-heading">Measuring what matters</h2>
+  </div>
+  <div class="stats-grid fade-up" role="list">
+    <div class="stat-item" role="listitem"><span class="stat-num">100+</span><div class="stat-label">Students targeted this summer</div></div>
+    <div class="stat-item" role="listitem"><span class="stat-num">20+</span><div class="stat-label">Teachers supported with fair income</div></div>
+    <div class="stat-item" role="listitem"><span class="stat-num">10+</span><div class="stat-label">Live summer batches running</div></div>
+    <div class="stat-item" role="listitem"><span class="stat-num">3+</span><div class="stat-label">Scholarship programmes offered</div></div>
+  </div>
+</section>
+
+<!-- TEACHER SECTION -->
+<section id="teachers" style="background:#fff;" aria-labelledby="teach-heading">
+  <div class="teacher-split">
+    <div class="teacher-img fade-up">
+      <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?auto=format&fit=crop&w=700&q=80" alt="Art teacher giving an online class" loading="lazy">
+    </div>
+    <div class="teacher-text fade-up">
+      <div class="eyebrow">For educators</div>
+      <h2 class="section-h" id="teach-heading">Teach what you love.<br>Earn what you deserve.</h2>
+      <p>If you're a skilled art teacher who earns too little or has free time during school vacations, Canvas was built for you. Teach from anywhere in India, on your own schedule, to students who are genuinely excited to learn.</p>
+      <ul class="teacher-perks">
+        <li><span class="perk-icon" aria-hidden="true">✦</span>50–60% revenue share on every session you teach</li>
+        <li><span class="perk-icon" aria-hidden="true">✦</span>Full flexibility — you set your available hours</li>
+        <li><span class="perk-icon" aria-hidden="true">✦</span>We handle all marketing, enrolment and payments</li>
+        <li><span class="perk-icon" aria-hidden="true">✦</span>Curriculum support and onboarding provided free</li>
+        <li><span class="perk-icon" aria-hidden="true">✦</span>Earn royalties from your recorded course content</li>
+      </ul>
+      <a href="#contact" class="btn-primary">Apply to teach →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section style="background:var(--cream);" aria-labelledby="road-heading">
+  <div class="section-header center fade-up">
+    <div class="eyebrow center">Growth plan</div>
+    <h2 class="section-h" id="road-heading">From pilot to nationwide</h2>
+    <p class="section-sub">A phased approach to building something sustainable and impactful.</p>
+  </div>
+  <div class="roadmap-grid fade-up">
+    <div class="road-card r1">
+      <span class="road-phase">Months 1–2 · Foundation</span>
+      <h3>Build and pilot</h3>
+      <ul>
+        <li>Recruit 5–8 vetted teachers via Facebook groups and local schools</li>
+        <li>Set fee structure and teacher payout policy</li>
+        <li>Run first 3–5 group batches at pilot pricing</li>
+        <li>Collect weekly feedback to refine the model</li>
+      </ul>
+    </div>
+    <div class="road-card r2">
+      <span class="road-phase">Months 3–4 · Scale</span>
+      <h3>Grow and diversify</h3>
+      <ul>
+        <li>Launch certificate programme and 1-on-1 premium tier</li>
+        <li>Approach 2–3 private schools for partnerships</li>
+        <li>Build Instagram presence and website</li>
+        <li>Begin recording the course library</li>
+      </ul>
+    </div>
+    <div class="road-card r3">
+      <span class="road-phase">Month 5+ · Impact</span>
+      <h3>National reach</h3>
+      <ul>
+        <li>Expand teacher base to 20+ educators across India</li>
+        <li>Launch national online art competition</li>
+        <li>Build dedicated Canvas learning platform</li>
+        <li>Introduce NGO partnerships and scholarship fund</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE GOALS -->
+<section style="background:#fff;" aria-labelledby="goals-heading">
+  <div class="section-header center fade-up">
+    <div class="eyebrow center">Future goals</div>
+    <h2 class="section-h" id="goals-heading">Growing a nationwide creative community</h2>
+  </div>
+  <div class="goals-grid fade-up">
+    <div class="goal-item"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;" aria-hidden="true">✦</span><span>Expand teacher partnerships across India</span></div>
+    <div class="goal-item"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;" aria-hidden="true">✦</span><span>Launch national online art competitions</span></div>
+    <div class="goal-item"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;" aria-hidden="true">✦</span><span>Create digital student portfolios and virtual exhibitions</span></div>
+    <div class="goal-item"><span style="color:var(--gold);flex-shrink:0;margin-top:2px;" aria-hidden="true">✦</span><span>Build a dedicated Canvas learning platform</span></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="background:var(--cream);" aria-labelledby="team-heading">
+  <div class="section-header center fade-up">
+    <div class="eyebrow center">Leadership</div>
+    <h2 class="section-h" id="team-heading">Driving the vision forward</h2>
+  </div>
+  <div class="team-grid fade-up">
+    <div class="team-card">
+      <div class="team-avatar" aria-hidden="true">P</div>
+      <h3>Pragya</h3>
+      <div class="team-role">Co-Developer & Founder</div>
+      <p>Leads strategic planning, student engagement, programme design, and community outreach. The driving force behind Canvas.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:var(--gold);font-size:1.4rem;" aria-hidden="true">🖌</div>
+      <h3>Educator Network</h3>
+      <div class="team-role">Teaching Community</div>
+      <p>A growing community of passionate, skilled art teachers across India — committed to nurturing creativity in every student.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:#4a3580;" aria-hidden="true">+</div>
+      <h3>Join the team</h3>
+      <div class="team-role">Open positions</div>
+      <p>We're looking for passionate people in operations, marketing, and community building. Reach out to get involved.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--cream);" aria-labelledby="contact-heading">
+  <div class="contact-wrap">
+    <div class="contact-info fade-up">
+      <div class="eyebrow">Get in touch</div>
+      <h2 id="contact-heading">Ready to join<br>the Canvas family?</h2>
+      <p>Whether you want to enrol your child for summer classes, teach with us, partner as a school, or volunteer — fill in the form and we'll get back to you within 24 hours.</p>
+      <ul class="contact-details">
+        <li><span class="cd-label">Email</span>hello@canvasarts.org</li>
+        <li><span class="cd-label">Platform</span>Skype · Zoom · Google Meet</li>
+        <li><span class="cd-label">Ages</span>6 to 18 years</li>
+        <li><span class="cd-label">Season</span>Summer + year-round batches</li>
+        <li><span class="cd-label">Location</span>Online — all across India</li>
+      </ul>
+    </div>
+    <div class="contact-form-card fade-up" style="transition-delay:.1s">
+      <h3>Send us a message</h3>
+      <p class="form-sub">We'll respond within 24 hours.</p>
+      <form id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group" id="fg-name">
+            <label for="f-name">Full name *</label>
+            <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name">
+            <div class="field-error" id="err-name">Please enter your name.</div>
+          </div>
+          <div class="form-group" id="fg-email">
+            <label for="f-email">Email address *</label>
+            <input type="email" id="f-email" name="email" placeholder="you@email.com" autocomplete="email">
+            <div class="field-error" id="err-email">Please enter a valid email.</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" id="fg-phone">
+            <label for="f-phone">Phone / WhatsApp</label>
+            <input type="tel" id="f-phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel">
+          </div>
+          <div class="form-group" id="fg-role">
+            <label for="f-role">I am a… *</label>
+            <select id="f-role" name="role">
+              <option value="">Select your role</option>
+              <option value="parent">Parent (enrolling my child)</option>
+              <option value="teacher">Art teacher (want to teach)</option>
+              <option value="school">School / institution</option>
+              <option value="volunteer">Volunteer / partner</option>
+              <option value="other">Other</option>
+            </select>
+            <div class="field-error" id="err-role">Please select your role.</div>
+          </div>
+        </div>
+        <div class="form-group" id="fg-msg">
+          <label for="f-msg">Message *</label>
+          <textarea id="f-msg" name="message" rows="4" placeholder="Tell us a bit about what you're looking for — e.g. child's age, preferred days/times, subject of interest…"></textarea>
+          <div class="field-error" id="err-msg">Please write a short message.</div>
+        </div>
+        <button type="submit" class="form-submit">Send message →</button>
+        <p class="form-note">We respect your privacy. Your details are only used to respond to your enquiry.</p>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon" aria-hidden="true">🎨</div>
+        <h4>Message received!</h4>
+        <p>Thank you for reaching out. We'll be in touch within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">Canvas<span>.</span></a>
+      <p>Empowering creativity in students while creating meaningful income for talented art educators across India.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programmes</h4>
+      <ul>
+        <li><a href="#programs">Art Explorers (ages 6–9)</a></li>
+        <li><a href="#programs">Creative Artists (10–13)</a></li>
+        <li><a href="#programs">Young Professionals (14–18)</a></li>
+        <li><a href="#contact">1-on-1 private sessions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Organisation</h4>
+      <ul>
+        <li><a href="#about">About Canvas</a></li>
+        <li><a href="#ecosystem">Our model</a></li>
+        <li><a href="#impact">Social impact</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact us</a></li>
+        <li><a href="mailto:hello@canvasarts.org">hello@canvasarts.org</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Canvas Educational Initiative. All rights reserved.</p>
+    <p class="footer-tagline">Empowering creativity. Supporting educators.</p>
+  </div>
+</footer>
+
+<script>
+/* ── NAV SCROLL ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ── HAMBURGER ── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileClose = document.getElementById('mobileClose');
+function openMobile() {
+  mobileMenu.classList.add('open');
+  hamburger.classList.add('open');
+  hamburger.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.contains('open') ? closeMobile() : openMobile();
+});
+mobileClose.addEventListener('click', closeMobile);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobile(); });
+
+/* ── FADE IN ON SCROLL ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 70);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ── FORM VALIDATION & SUBMISSION ── */
+const form = document.getElementById('contactForm');
+const formSuccess = document.getElementById('formSuccess');
+
+function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function setError(groupId, errId, show) {
+  document.getElementById(groupId).classList.toggle('has-error', show);
+}
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name  = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const role  = document.getElementById('f-role').value;
+  const msg   = document.getElementById('f-msg').value.trim();
+  let valid = true;
+
+  setError('fg-name',  'err-name',  !name);        if (!name)  valid = false;
+  setError('fg-email', 'err-email', !validateEmail(email)); if (!validateEmail(email)) valid = false;
+  setError('fg-role',  'err-role',  !role);         if (!role)  valid = false;
+  setError('fg-msg',   'err-msg',   !msg);          if (!msg)   valid = false;
+
+  if (!valid) return;
+
+  /* Show success state */
+  form.style.display = 'none';
+  formSuccess.style.display = 'block';
+
+  /* In production, replace the block above with a fetch() to your backend or a service like Formspree:
+  fetch('https://formspree.io/f/YOUR_ID', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ name, email, role, msg })
+  }).then(r => {
+    if (r.ok) { form.style.display='none'; formSuccess.style.display='block'; }
+  }); */
+});
+
+/* Clear error on input */
+['f-name','f-email','f-role','f-msg'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => {
+    const groupId = 'fg-' + id.replace('f-','');
+    document.getElementById(groupId).classList.remove('has-error');
+  });
+});
+
+/* ── SMOOTH SCROLL OFFSET (for fixed nav) ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const y = target.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
