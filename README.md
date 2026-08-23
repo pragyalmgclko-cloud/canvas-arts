@@ -1,10 +1,10 @@
-# Canvas — Empowering Creativity, Supporting Educators
+# Art Classes — Empowering Creativity, Supporting Educators
 
-**Canvas** is an online art education platform connecting skilled Indian art educators with students aged 6–18 for live, engaging classes. We empower creativity in students while ensuring fair income for teachers.
+**Art Classes** is an online art education platform connecting skilled Indian art educators with students aged 6–18 for live, engaging classes. We empower creativity in students while ensuring fair income for teachers.
 
-## 🎨 What is Canvas?
+## 🎨 What is Art Classes?
 
-Canvas bridges two gaps:
+Art Classes bridges two gaps:
 1. **For Students**: Structured, age-appropriate art classes (beginner to advanced) during summer break and year-round
 2. **For Teachers**: Fair income (50–60% revenue share) with complete flexibility on your own schedule
 
@@ -33,7 +33,7 @@ We create value through:
 
 ## 📱 Getting Started
 
-Visit **[Canvas Website](https://pragyalmgclko-cloud.github.io/canvas-arts/)** to:
+Visit **[Art Classes Website](https://pragyalmgclko-cloud.github.io/canvas-arts/)** to:
 - Enrol your child
 - Apply to teach
 - Learn more about our model
@@ -53,5 +53,5 @@ Growing a nationwide creative community where every child discovers their artist
 
 ---
 
-**© 2026 Canvas Educational Initiative**  
+**© 2026 Art Classes Educational Initiative**  
 *Empowering creativity. Supporting educators.*
