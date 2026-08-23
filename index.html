@@ -230,6 +230,21 @@ section{padding:90px 7%;}
 .form-group.has-error textarea{border-color:var(--red);}
 .form-group.has-error .field-error{display:block;}
 
+/* ── DAY PICKER ── */
+.day-picker{display:flex;flex-wrap:wrap;gap:8px;}
+.day-chip{position:relative;margin:0;}
+.day-chip input{position:absolute;opacity:0;width:0;height:0;}
+.day-chip span{display:inline-block;padding:8px 15px;border:1.5px solid var(--warm);border-radius:20px;background:var(--cream);font-size:.82rem;line-height:1;cursor:pointer;user-select:none;transition:background .2s,border-color .2s,color .2s;}
+.day-chip input:checked + span{background:var(--green);border-color:var(--green);color:#fff;}
+.day-chip input:focus-visible + span{box-shadow:0 0 0 3px rgba(42,84,70,.25);}
+.form-group.has-error .day-chip span{border-color:var(--red);}
+
+/* ── FORM STATUS ── */
+.form-error{display:none;background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.3);color:var(--red);border-radius:10px;padding:11px 14px;font-size:.83rem;margin-bottom:16px;}
+.form-error.show{display:block;}
+.form-submit[disabled]{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none;}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
 /* ── FOOTER ── */
 footer{background:var(--ink);color:rgba(255,255,255,.72);}
 .footer-inner{padding:52px 7% 36px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:0;}
@@ -292,7 +307,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);}
   <a href="#ecosystem" onclick="closeMobile()">Model</a>
   <a href="#impact" onclick="closeMobile()">Impact</a>
   <a href="#team" onclick="closeMobile()">Team</a>
-  <a href="#contact" onclick="closeMobile()" style="color:var(--gold)">Enrol / Join →</a>
+  <a href="#contact" onclick="closeMobile()" style="color:var(--gold)">Enrol now →</a>
 </div>
 
 <!-- NAV -->
@@ -304,7 +319,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);}
     <li><a href="#ecosystem">Model</a></li>
     <li><a href="#impact">Impact</a></li>
     <li><a href="#team">Team</a></li>
-    <li><a href="#contact" class="nav-cta">Enrol / Join</a></li>
+    <li><a href="#contact" class="nav-cta">Enrol now</a></li>
   </ul>
   <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -321,7 +336,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);}
     <p class="hero-sub">Live online art classes for children aged 6–18, taught by skilled Indian educators who deserve fair income — every summer, every student counts.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">Enrol Your Child</a>
-      <a href="#contact" class="btn-ghost">Teach with Us</a>
+      <a href="mailto:hello@canvasarts.org?subject=Teaching%20with%20Art%20Classes" class="btn-ghost">Teach with Us</a>
     </div>
   </div>
   <div class="hero-visual fade-up" style="transition-delay:.15s">
@@ -579,7 +594,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);}
         <li><span class="perk-icon" aria-hidden="true">✦</span>Curriculum support and onboarding provided free</li>
         <li><span class="perk-icon" aria-hidden="true">✦</span>Earn royalties from your recorded course content</li>
       </ul>
-      <a href="#contact" class="btn-primary">Apply to teach →</a>
+      <a href="mailto:hello@canvasarts.org?subject=Teaching%20with%20Art%20Classes" class="btn-primary">Apply to teach →</a>
     </div>
   </div>
 </section>
@@ -671,9 +686,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);}
 <section id="contact" style="background:var(--cream);" aria-labelledby="contact-heading">
   <div class="contact-wrap">
     <div class="contact-info fade-up">
-      <div class="eyebrow">Get in touch</div>
+      <div class="eyebrow">Register</div>
       <h2 id="contact-heading">Ready to join<br>the Art Classes family?</h2>
-      <p>Whether you want to enrol your child for summer classes, teach with us, partner as a school, or volunteer — fill in the form and we'll get back to you within 24 hours.</p>
+      <p>Register your child for our summer and year-round batches. Tell us their age and when they're free, and we'll match them to a batch at the right level — usually within 24 hours.</p>
+      <p style="margin-top:14px;font-size:.9rem;">Teaching, school partnerships or anything else? Email us at <a href="mailto:hello@canvasarts.org" style="color:var(--green);">hello@canvasarts.org</a>.</p>
       <ul class="contact-details">
         <li><span class="cd-label">Email</span>hello@canvasarts.org</li>
         <li><span class="cd-label">Platform</span>Skype · Zoom · Google Meet</li>
@@ -683,51 +699,63 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);}
       </ul>
     </div>
     <div class="contact-form-card fade-up" style="transition-delay:.1s">
-      <h3>Send us a message</h3>
-      <p class="form-sub">We'll respond within 24 hours.</p>
-      <form id="contactForm" novalidate>
+      <h3>Register for classes</h3>
+      <p class="form-sub">Takes under a minute. No payment needed to register.</p>
+      <form id="registerForm" novalidate>
+        <div class="form-error" id="formError" role="alert"></div>
         <div class="form-row">
           <div class="form-group" id="fg-name">
-            <label for="f-name">Full name *</label>
-            <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name">
-            <div class="field-error" id="err-name">Please enter your name.</div>
+            <label for="f-name">Student's full name *</label>
+            <input type="text" id="f-name" name="name" placeholder="Student's name" autocomplete="name" maxlength="100">
+            <div class="field-error" id="err-name">Please enter the student's name.</div>
           </div>
           <div class="form-group" id="fg-email">
             <label for="f-email">Email address *</label>
-            <input type="email" id="f-email" name="email" placeholder="you@email.com" autocomplete="email">
+            <input type="email" id="f-email" name="email" placeholder="you@email.com" autocomplete="email" maxlength="254">
             <div class="field-error" id="err-email">Please enter a valid email.</div>
           </div>
         </div>
         <div class="form-row">
-          <div class="form-group" id="fg-phone">
-            <label for="f-phone">Phone / WhatsApp</label>
-            <input type="tel" id="f-phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel">
+          <div class="form-group" id="fg-age">
+            <label for="f-age">Student's age *</label>
+            <input type="number" id="f-age" name="age" placeholder="6 to 18" min="6" max="18" step="1" inputmode="numeric">
+            <div class="field-error" id="err-age">Please enter an age between 6 and 18.</div>
           </div>
-          <div class="form-group" id="fg-role">
-            <label for="f-role">I am a… *</label>
-            <select id="f-role" name="role">
-              <option value="">Select your role</option>
-              <option value="parent">Parent (enrolling my child)</option>
-              <option value="teacher">Art teacher (want to teach)</option>
-              <option value="school">School / institution</option>
-              <option value="volunteer">Volunteer / partner</option>
-              <option value="other">Other</option>
+          <div class="form-group" id="fg-band">
+            <label for="f-band">Preferred time *</label>
+            <select id="f-band" name="time_band">
+              <option value="">Select a time</option>
+              <option value="morning">Morning &middot; 8am to 12pm IST</option>
+              <option value="afternoon">Afternoon &middot; 12pm to 4pm IST</option>
+              <option value="evening">Evening &middot; 4pm to 8pm IST</option>
             </select>
-            <div class="field-error" id="err-role">Please select your role.</div>
+            <div class="field-error" id="err-band">Please choose a preferred time.</div>
           </div>
         </div>
-        <div class="form-group" id="fg-msg">
-          <label for="f-msg">Message *</label>
-          <textarea id="f-msg" name="message" rows="4" placeholder="Tell us a bit about what you're looking for — e.g. child's age, preferred days/times, subject of interest…"></textarea>
-          <div class="field-error" id="err-msg">Please write a short message.</div>
+        <div class="form-group" id="fg-days">
+          <label id="days-label">Which days work? * <span style="font-weight:400;color:var(--muted);">Pick one or more</span></label>
+          <div class="day-picker" role="group" aria-labelledby="days-label">
+            <label class="day-chip"><input type="checkbox" name="days" value="mon"><span>Mon</span></label>
+            <label class="day-chip"><input type="checkbox" name="days" value="tue"><span>Tue</span></label>
+            <label class="day-chip"><input type="checkbox" name="days" value="wed"><span>Wed</span></label>
+            <label class="day-chip"><input type="checkbox" name="days" value="thu"><span>Thu</span></label>
+            <label class="day-chip"><input type="checkbox" name="days" value="fri"><span>Fri</span></label>
+            <label class="day-chip"><input type="checkbox" name="days" value="sat"><span>Sat</span></label>
+            <label class="day-chip"><input type="checkbox" name="days" value="sun"><span>Sun</span></label>
+          </div>
+          <div class="field-error" id="err-days">Please choose at least one day.</div>
         </div>
-        <button type="submit" class="form-submit">Send message →</button>
-        <p class="form-note">We respect your privacy. Your details are only used to respond to your enquiry.</p>
+        <div class="hp-field" aria-hidden="true">
+          <label for="f-website">Leave this field empty</label>
+          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="form-submit" id="submitBtn">Register &rarr;</button>
+        <p class="form-note">We only use these details to place the student in a batch and to contact you about classes.</p>
       </form>
       <div class="form-success" id="formSuccess">
         <div class="success-icon" aria-hidden="true">🎨</div>
-        <h4>Message received!</h4>
-        <p>Thank you for reaching out. We'll be in touch within 24 hours.</p>
+        <h4>Registration received!</h4>
+        <p>Thank you — we'll email you within 24 hours with batch options that match your availability.</p>
       </div>
     </div>
   </div>
@@ -758,7 +786,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.72);}
         <li><a href="#ecosystem">Our model</a></li>
         <li><a href="#impact">Social impact</a></li>
         <li><a href="#team">Team</a></li>
-        <li><a href="#contact">Contact us</a></li>
+        <li><a href="mailto:hello@canvasarts.org">Contact us</a></li>
         <li><a href="mailto:hello@canvasarts.org">hello@canvasarts.org</a></li>
       </ul>
     </div>
@@ -808,52 +836,100 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.08 });
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-/* ── FORM VALIDATION & SUBMISSION ── */
-const form = document.getElementById('contactForm');
-const formSuccess = document.getElementById('formSuccess');
+/* ── REGISTRATION FORM ── */
+/* Publishable (anon) key — safe to ship in client code. The registrations
+   table is protected by Row Level Security: this key may INSERT only, and
+   cannot read, update or delete any row. */
+const SUPABASE_URL = 'https://qrhkipivvzrcuqlhjrbd.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_zqdQS09Qj6O8f-feVD0v4Q_i4N61X7T';
 
-function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-function setError(groupId, errId, show) {
+const form        = document.getElementById('registerForm');
+const formSuccess = document.getElementById('formSuccess');
+const formError   = document.getElementById('formError');
+const submitBtn   = document.getElementById('submitBtn');
+
+function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(v); }
+function setError(groupId, show) {
   document.getElementById(groupId).classList.toggle('has-error', show);
 }
-
-form.addEventListener('submit', function(e) {
-  e.preventDefault();
-  const name  = document.getElementById('f-name').value.trim();
-  const email = document.getElementById('f-email').value.trim();
-  const role  = document.getElementById('f-role').value;
-  const msg   = document.getElementById('f-msg').value.trim();
-  let valid = true;
-
-  setError('fg-name',  'err-name',  !name);        if (!name)  valid = false;
-  setError('fg-email', 'err-email', !validateEmail(email)); if (!validateEmail(email)) valid = false;
-  setError('fg-role',  'err-role',  !role);         if (!role)  valid = false;
-  setError('fg-msg',   'err-msg',   !msg);          if (!msg)   valid = false;
-
-  if (!valid) return;
-
-  /* Show success state */
+function showSuccess() {
   form.style.display = 'none';
   formSuccess.style.display = 'block';
+  formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 
-  /* In production, replace the block above with a fetch() to your backend or a service like Formspree:
-  fetch('https://formspree.io/f/YOUR_ID', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({ name, email, role, msg })
-  }).then(r => {
-    if (r.ok) { form.style.display='none'; formSuccess.style.display='block'; }
-  }); */
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  formError.classList.remove('show');
+
+  const name  = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const age   = Number(document.getElementById('f-age').value.trim());
+  const band  = document.getElementById('f-band').value;
+  const days  = Array.from(form.querySelectorAll('input[name="days"]:checked')).map(c => c.value);
+
+  const badName  = name.length < 2;
+  const badEmail = !validateEmail(email);
+  const badAge   = !Number.isInteger(age) || age < 6 || age > 18;
+  const badBand  = !band;
+  const badDays  = days.length === 0;
+
+  setError('fg-name',  badName);
+  setError('fg-email', badEmail);
+  setError('fg-age',   badAge);
+  setError('fg-band',  badBand);
+  setError('fg-days',  badDays);
+
+  if (badName || badEmail || badAge || badBand || badDays) {
+    const firstBad = form.querySelector('.form-group.has-error');
+    if (firstBad) firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  /* Honeypot: real people never see this field, so a filled one means a bot.
+     Show the normal success state rather than tipping it off. */
+  if (document.getElementById('f-website').value) { showSuccess(); return; }
+
+  const label = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Registering…';
+
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/registrations', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        full_name: name,
+        email: email,
+        age: age,
+        preferred_days: days,
+        time_band: band
+      })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    showSuccess();
+  } catch (err) {
+    formError.textContent = "Sorry — we couldn't save your registration just now. Please try again, or email us at hello@canvasarts.org.";
+    formError.classList.add('show');
+    submitBtn.disabled = false;
+    submitBtn.textContent = label;
+  }
 });
 
-/* Clear error on input */
-['f-name','f-email','f-role','f-msg'].forEach(id => {
+/* Clear each error as the user fixes it */
+['f-name','f-email','f-age','f-band'].forEach(id => {
   const el = document.getElementById(id);
-  el.addEventListener('input', () => {
-    const groupId = 'fg-' + id.replace('f-','');
-    document.getElementById(groupId).classList.remove('has-error');
-  });
+  const groupId = 'fg-' + id.replace('f-','');
+  ['input','change'].forEach(evt =>
+    el.addEventListener(evt, () => document.getElementById(groupId).classList.remove('has-error')));
 });
+form.querySelectorAll('input[name="days"]').forEach(c =>
+  c.addEventListener('change', () => document.getElementById('fg-days').classList.remove('has-error')));
 
 /* ── SMOOTH SCROLL OFFSET (for fixed nav) ── */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
